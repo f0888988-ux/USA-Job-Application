@@ -1,0 +1,345 @@
+Code Editor<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top USA Job Offers 2025 - Apply Today</title>
+    <meta name="description" content="Apply now for high-paying jobs at Amazon, Walmart, UPS, FedEx, and more. Immediate openings available across the USA.">
+    <style>
+        /* --- 1. RESET & VARIABLES --- */
+        :root {
+            --primary: #2563eb;       /* Trustworthy Blue */
+            --primary-dark: #1e40af;
+            --accent: #16a34a;        /* Action Green */
+            --accent-hover: #15803d;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --white: #ffffff;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --radius: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            padding-bottom: 80px; /* Space for sticky button on mobile */
+        }
+
+        /* --- 2. HEADER & HERO --- */
+        header {
+            background: var(--white);
+            padding: 1rem 5%;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 4rem 1rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto 2rem auto;
+        }
+
+        /* --- 3. JOB GRID --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+            color: var(--dark);
+        }
+
+        .job-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .job-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .job-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .company-logo-placeholder {
+            width: 50px;
+            height: 50px;
+            background: #f1f5f9;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .job-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .job-meta {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .badge {
+            background: #dbeafe;
+            color: var(--primary);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .badge-urgent {
+            background: #fee2e2;
+            color: #ef4444;
+        }
+
+        .job-desc {
+            font-size: 0.95rem;
+            color: #475569;
+            margin-bottom: 1.5rem;
+        }
+
+        /* --- 4. BUTTONS --- */
+        .btn {
+            display: inline-block;
+            width: 100%;
+            padding: 0.85rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--white);
+            box-shadow: 0 4px 6px -1px rgba(22, 163, 74, 0.4);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--white);
+            color: var(--white);
+            margin-top: 1rem;
+            width: auto;
+            display: inline-block;
+        }
+
+        /* --- 5. STICKY MOBILE CTA --- */
+        .sticky-cta {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: var(--white);
+            padding: 1rem;
+            box-shadow: 0 -4px 6px -1px rgba(0,0,0,0.1);
+            display: none; /* Hidden on desktop */
+            z-index: 999;
+            text-align: center;
+        }
+
+        /* --- 6. RESPONSIVE QUERIES --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .sticky-cta { display: block; }
+            .job-grid { grid-template-columns: 1fr; } /* Stack cards on mobile */
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">USAJobs<span style="color:var(--accent)">Direct</span></div>
+        <a href="#jobs" style="text-decoration:none; color:var(--dark); font-weight:600;">Browse Jobs</a>
+    </header>
+
+    <section class="hero">
+        <h1>Find High-Paying Jobs in the USA</h1>
+        <p>Immediate openings at Amazon, Walmart, FedEx, and more. No experience required for many roles. Start your new career today.</p>
+        
+        <a href="https://www.af9m8trk.com/SUX118S6/PL6125DB/" class="btn btn-outline" style="background:var(--white); color:var(--primary);">View Open Positions</a>
+    </section>
+
+    <div class="container" id="jobs">
+        <h2 class="section-title">Latest Opportunities</h2>
+        
+        <div class="job-grid">
+            
+            <div class="job-card">
+                <div class="company-logo-placeholder" style="background:#ff9900; color:white;">Amz</div>
+                <div class="job-title"> </div>
+                <div class="job-meta">
+                    <span class="badge badge-urgent">Urgent Hiring</span>
+                    <span>$18 - $24/hr</span>
+                </div>
+                <p class="job-desc">Pick, pack, and sort orders. Flexible shifts available. Sign-on bonuses offered in select locations. Benefits start day one.</p>
+                <a href="" class="btn btn-primary">Apply Now →</a>
+            </div>
+
+            <div class="job-card">
+                <div class="company-logo-placeholder" style="background:#0071dc; color:white;">Wm</div>
+                <div class="job-title">Walmart Retail & Stocking</div>
+                <div class="job-meta">
+                    <span class="badge">Full/Part Time</span>
+                    <span>$16 - $22/hr</span>
+                </div>
+                <p class="job-desc">Join the retail giant. Roles available in stocking, cashiering, and online order fulfillment. 100% college tuition coverage.</p>
+                <a href="https://www.af9m8trk.com/SUX118S6/PL6125DB/" class="btn btn-primary">Apply Now →</a>
+            </div>
+
+            <div class="job-card">
+                <div class="company-logo-placeholder" style="background:#351c15; color:#ffb500;">UPS</div>
+                <div class="job-title">UPS Package Handlers</div>
+                <div class="job-meta">
+                    <span class="badge badge-urgent">High Demand</span>
+                    <span>Up to $23/hr</span>
+                </div>
+                <p class="job-desc">Fast-paced work loading and unloading packages. Early morning, day, and night shifts. Great stepping stone to driver roles.</p>
+                <a href="https://www.af9m8trk.com/SUX118S6/PL6125DB/" class="btn btn-primary">Apply Now →</a>
+            </div>
+
+            <div class="job-card">
+                <div class="company-logo-placeholder" style="background:#4d148c; color:white;">Fed</div>
+                <div class="job-title">FedEx Delivery & Warehouse</div>
+                <div class="job-meta">
+                    <span class="badge">Immediate Start</span>
+                    <span>Competitive Pay</span>
+                </div>
+                <p class="job-desc">Seeking reliable team members for sorting and delivery. Weekly paychecks and opportunities for career growth.</p>
+                <a href="https://www.af9m8trk.com/SUX118S6/PL6125DB/" class="btn btn-primary">Apply Now →</a>
+            </div>
+
+            <div class="job-card">
+                <div class="company-logo-placeholder" style="background:#002157; color:white;">Aldi</div>
+                <div class="job-title">Aldi Store Associate</div>
+                <div class="job-meta">
+                    <span class="badge">Good Benefits</span>
+                    <span>$17 - $19/hr</span>
+                </div>
+                <p class="job-desc">Industry-leading wages. Handle merchandise, cashier duties, and keep the store organized. Seated cashier positions.</p>
+                <a href="https://www.af9m8trk.com/SUX118S6/PL6125DB/" class="btn btn-primary">Apply Now →</a>
+            </div>
+
+            <div class="job-card" style="border: 2px solid var(--primary);">
+                <div class="company-logo-placeholder" style="background:var(--dark); color:white;">Wow</div>
+                <div class="job-title">Ok WoW Jobs (Hot Picks)</div>
+                <div class="job-meta">
+                    <span class="badge badge-urgent">Trending</span>
+                    <span>Various Rates</span>
+                </div>
+                <p class="job-desc">Discover the "Wow" factor. Exclusive listings for high-energy roles, remote work, and unique local opportunities you won't find elsewhere.</p>
+                <a href="#YOUR_AFFILIATE_LINK_HERE" class="btn btn-primary">See Wow Jobs →</a>
+            </div>
+
+            <div class="job-card">
+                <div class="company-logo-placeholder" style="background:#06b6d4; color:white;">Cln</div>
+                <div class="job-title">Professional Cleaning Jobs</div>
+                <div class="job-meta">
+                    <span class="badge">Flexible</span>
+                    <span>$20 - $30/hr</span>
+                </div>
+                <p class="job-desc">Residential and commercial cleaning contracts. Set your own schedule. High demand in major cities.</p>
+                <a href="https://www.af9m8trk.com/SUX118S6/NB9123XG/" class="btn btn-primary">Apply Now →</a>
+            </div>
+
+            <div class="job-card">
+                <div class="company-logo-placeholder" style="background:#7c3aed; color:white;">Exp</div>
+                <div class="job-title">Expert Job Offers</div>
+                <div class="job-meta">
+                    <span class="badge">Specialist</span>
+                    <span>Salary DOE</span>
+                </div>
+                <p class="job-desc">Premium roles for skilled professionals. Freelance, contract, and full-time expert positions in tech, admin, and management.</p>
+                <a href="https://www.af9m8trk.com/SUX118S6/NB9123XG/" class="btn btn-primary">Apply Now →</a>
+            </div>
+
+        </div>
+    </div>
+
+    <footer style="background:var(--dark); color:var(--white); padding:3rem 1rem; text-align:center; margin-top:2rem;">
+        <p style="margin-bottom:1rem;">© 2025 USAJobsDirect. All Rights Reserved.</p>
+        <div style="font-size:0.8rem; opacity:0.7;">
+            <a href="#" style="color:white; margin:0 10px;">Privacy Policy</a>
+            <a href="#" style="color:white; margin:0 10px;">Terms of Service</a>
+            <a href="#" style="color:white; margin:0 10px;">Contact</a>
+        </div>
+        <p style="font-size:0.7rem; margin-top:1.5rem; opacity:0.5; max-width:600px; margin-left:auto; margin-right:auto;">
+            Disclaimer: We are not directly affiliated with Amazon, Walmart, UPS, or other brands listed. We are an employment information aggregate service. All trademarks belong to their respective owners.
+        </p>
+    </footer>
+
+    <div class="sticky-cta">
+        <a href="#jobs" class="btn btn-primary" style="padding: 1rem;">🚀 Apply for Jobs Now</a>
+    </div>
+
+</body>
+</html>
